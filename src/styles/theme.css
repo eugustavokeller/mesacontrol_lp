@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-headline: Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-high: #1f1f22;
+  --color-primary: #a6a5ff;
+  --color-tertiary-container: #9d50ff;
+  --color-inverse-on-surface: #565557;
+  --color-tertiary-fixed: #c79eff;
+  --color-on-error: #490013;
+  --color-on-tertiary-container: #000000;
+  --color-primary-dim: #625dff;
+  --color-on-secondary-fixed: #403f3f;
+  --color-on-primary-fixed: #000000;
+  --color-surface-bright: #2c2c2f;
+  --color-on-background: #e8e4e7;
+  --color-outline-variant: #48474a;
+  --color-on-secondary-fixed-variant: #5c5b5b;
+  --color-primary-fixed-dim: #8785ff;
+  --color-secondary-container: #474646;
+  --color-on-primary-container: #12007f;
+  --color-error-container: #a70138;
+  --color-on-primary: #1900a1;
+  --color-on-surface: #e8e4e7;
+  --color-on-tertiary-fixed: #24004c;
+  --color-on-error-container: #ffb2b9;
+  --color-on-secondary-container: #d2d0cf;
+  --color-background: #0e0e10;
+  --color-error-dim: #d73357;
+  --color-primary-container: #9695ff;
+  --color-tertiary-fixed-dim: #bd8cff;
+  --color-on-surface-variant: #adaaad;
+  --color-on-primary-fixed-variant: #18009a;
+  --color-surface-container-low: #131315;
+  --color-inverse-surface: #fcf8fb;
+  --color-surface-container: #19191c;
+  --color-surface-tint: #a6a5ff;
+  --color-surface-variant: #262528;
+  --color-secondary: #e5e2e1;
+  --color-primary-fixed: #9695ff;
+  --color-secondary-fixed: #e5e2e1;
+  --color-surface-container-highest: #262528;
+  --color-on-tertiary: #2f0060;
+  --color-error: #ff6e84;
+  --color-surface: #0e0e10;
+  --color-inverse-primary: #4940f1;
+  --color-surface-dim: #0e0e10;
+  --color-outline: #767577;
+  --color-on-tertiary-fixed-variant: #51009c;
+  --color-on-secondary: #525151;
+  --color-secondary-dim: #d7d4d3;
+  --color-tertiary-dim: #9547f7;
+  --color-secondary-fixed-dim: #d7d4d3;
+  --color-tertiary: #b884ff;
+}
