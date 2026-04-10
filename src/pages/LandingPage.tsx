@@ -1,26 +1,23 @@
 import {
-  Binary,
-  Blocks,
   BookOpen,
-  Brackets,
   Check,
   ClipboardList,
   CloudOff,
-  Code2,
-  Database,
   Download,
   ExternalLink,
-  FileCode,
-  GitBranch,
   Globe,
+  LayoutGrid,
   Menu,
   Monitor,
-  Palette,
   Printer,
   RefreshCw,
-  Server,
+  Shield,
   Smartphone,
+  Sparkles,
   Star,
+  Store,
+  TrendingUp,
+  Users,
   UtensilsCrossed,
   X,
   Zap,
@@ -131,8 +128,8 @@ function Navbar() {
           <a href="#produtos" className={navLinkClass}>
             Produtos
           </a>
-          <a href="#stack" className={navLinkClass}>
-            Stack
+          <a href="#diferenciais" className={navLinkClass}>
+            Diferenciais
           </a>
           <a
             href={GITHUB_URL}
@@ -199,8 +196,12 @@ function Navbar() {
             >
               Produtos
             </a>
-            <a href="#stack" className={`${navLinkClass} py-2`} onClick={close}>
-              Stack
+            <a
+              href="#diferenciais"
+              className={`${navLinkClass} py-2`}
+              onClick={close}
+            >
+              Diferenciais
             </a>
             <a
               href={GITHUB_URL}
@@ -237,22 +238,22 @@ function Hero() {
             className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[14px] ${cx.bgSurface} px-3 py-1.5 text-xs font-semibold ${cx.textMuted}`}
           >
             <span className="inline-flex items-center gap-1">
-              <GitBranch className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Open Source
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              Sem mensalidade obrigatória
             </span>
             <span className={cx.textSubtle} aria-hidden>
               ·
             </span>
             <span className="inline-flex items-center gap-1">
               <CloudOff className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Offline-First
+              Funciona sem internet
             </span>
             <span className={cx.textSubtle} aria-hidden>
               ·
             </span>
             <span className="inline-flex items-center gap-1">
-              <Binary className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Rust
+              <Store className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              Feito para restaurantes
             </span>
           </span>
           <h1
@@ -267,9 +268,9 @@ function Hero() {
           <p
             className={`mt-6 max-w-xl text-lg font-normal leading-relaxed ${cx.textMuted}`}
           >
-            MesaControl é um sistema de gestão para restaurantes offline-first —
-            pedidos, mesas e impressão funcionam mesmo sem internet. Desktop,
-            mobile e cardápio web em um ecossistema só.
+            MesaControl reúne o que importa no salão: mesas, pedidos e impressão
+            na cozinha — tudo continua rodando mesmo quando a internet falha.
+            Caixa, equipe e cliente no mesmo fluxo, sem complicação.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -286,7 +287,7 @@ function Hero() {
               className={`inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#94A3B8]/40 ${cx.bgPage} px-6 py-3.5 text-base font-medium ${cx.text} transition-colors hover:bg-[#1E293B]`}
             >
               <ExternalLink className="h-5 w-5" strokeWidth={2} aria-hidden />
-              Ver código no GitHub
+              Conheça o projeto
             </a>
           </div>
           <div className="mt-10 flex flex-wrap items-stretch gap-4 sm:gap-0">
@@ -301,10 +302,10 @@ function Hero() {
                   strokeWidth={2}
                   aria-hidden
                 />
-                Offline-First
+                Sempre disponível
               </span>
               <span className={`mt-1 text-xs font-normal ${cx.textMuted}`}>
-                Estado local sempre
+                Seu salão não para quando a rede cai
               </span>
             </div>
             <div
@@ -318,25 +319,25 @@ function Hero() {
                   strokeWidth={2}
                   aria-hidden
                 />
-                ESC/POS TCP
+                Cozinha no ritmo
               </span>
               <span className={`mt-1 text-xs font-normal ${cx.textMuted}`}>
-                Fila dedicada 9100
+                Pedidos impressos onde sua equipe precisa
               </span>
             </div>
             <div className="flex min-w-[140px] flex-1 flex-col sm:pl-6">
               <span
                 className={`inline-flex items-center gap-1.5 text-xs font-semibold ${cx.text}`}
               >
-                <Code2
+                <LayoutGrid
                   className={`h-3.5 w-3.5 ${cx.brand}`}
                   strokeWidth={2}
                   aria-hidden
                 />
-                Rust + React
+                Tudo integrado
               </span>
               <span className={`mt-1 text-xs font-normal ${cx.textMuted}`}>
-                Desktop rápido e estável
+                Caixa, garçom e cliente na mesma operação
               </span>
             </div>
           </div>
@@ -360,10 +361,22 @@ function Hero() {
 
 function SocialProof() {
   const items = [
-    { title: "100% Offline", desc: "SQLite local, sem nuvem obrigatória" },
-    { title: "Impressão ESC/POS", desc: "TCP e roteamento por setor" },
-    { title: "SQLite Bundled", desc: "Zero banco externo no desktop" },
-    { title: "Open Source", desc: "Licença aberta, contribua no GitHub" },
+    {
+      title: "Funciona sem internet",
+      desc: "Atendimento segue mesmo com queda de rede",
+    },
+    {
+      title: "Impressão inteligente",
+      desc: "Cada setor recebe só o que precisa ver",
+    },
+    {
+      title: "Seus dados, seu negócio",
+      desc: "Informação guardada aí com você, no caixa",
+    },
+    {
+      title: "Projeto transparente",
+      desc: "Aberto à comunidade — evolui com quem usa",
+    },
   ];
   return (
     <section className={`border-y ${cx.border} ${cx.bgAlt} py-6`}>
@@ -384,33 +397,33 @@ function SocialProof() {
 const FEATURES: { Icon: LucideIcon; title: string; desc: string }[] = [
   {
     Icon: UtensilsCrossed,
-    title: "Gestão de Mesas",
+    title: "Gestão de mesas",
     desc: "Status em tempo real: livre, ocupada, pagando. Abertura e fechamento de comandas com um toque.",
   },
   {
     Icon: ClipboardList,
-    title: "Comandas Inteligentes",
-    desc: "Pedidos em rascunho → enviado. A cada envio à cozinha, um novo rascunho é criado automaticamente.",
+    title: "Comandas inteligentes",
+    desc: "Monte o pedido com calma, envie à cozinha no momento certo e siga com um novo pedido sem retrabalho.",
   },
   {
     Icon: Printer,
-    title: "Impressão ESC/POS",
-    desc: "Spooler em thread dedicada via TCP 9100. Roteamento por setor ou por produto. Sem travar a UI.",
+    title: "Impressão para cozinha e bar",
+    desc: "Cada pedido vai para a impressora certa, sem travar a tela do caixa nem misturar setores.",
   },
   {
     Icon: Smartphone,
-    title: "App do Garçom",
-    desc: "Flutter mobile com mesas, cardápio e notificações em tempo real para waitstaff.",
+    title: "App para a equipe de salão",
+    desc: "Garçons veem mesas, cardápio e avisos em tempo real — menos idas e vindas e mais agilidade.",
   },
   {
     Icon: Globe,
-    title: "Cardápio Web",
-    desc: "Menu PWA mobile-first para clientes via QR code ou link de delivery. Pedido direto da mesa.",
+    title: "Cardápio no celular do cliente",
+    desc: "QR code na mesa ou link para delivery: fotos, categorias e pedido direto, sem fila no balcão.",
   },
   {
     Icon: RefreshCw,
-    title: "Sync Preparado",
-    desc: "Arquitetura com sync_queue e domain_events pronta para sincronização futura com a nuvem.",
+    title: "Pronto para crescer",
+    desc: "Quando quiser conectar filiais ou backup na nuvem, a base já está preparada — sem refazer tudo do zero.",
   },
 ];
 
@@ -469,11 +482,11 @@ function CheckList({ items }: { items: readonly string[] }) {
 
 function ProductShowcase() {
   const p1Checks = [
-    "Gestão visual de todas as mesas por zona",
-    "Comanda detalhada com itens, notas e status de impressão",
-    "Envio à cozinha com criação automática de novo rascunho",
-    "Impressão seletiva (apenas itens novos, nunca reimprime)",
-    "Funciona 100% offline com SQLite local",
+    "Visão clara de todas as mesas, por ambiente ou setor",
+    "Comanda completa: itens, observações e acompanhamento do que já foi enviado",
+    "Envio à cozinha no clique — novo pedido começa na hora, sem duplicar trabalho",
+    "Imprime só o que ainda não foi para a cozinha: menos papel, menos erro",
+    "Segue vendendo mesmo com internet instável ou fora do ar",
   ] as const;
   const p2Checks = [
     "Visualização de mesas com status e consumo total",
@@ -499,8 +512,8 @@ function ProductShowcase() {
         <p
           className={`mx-auto mt-3 max-w-[560px] text-base font-normal ${cx.textMuted}`}
         >
-          Desktop no caixa, mobile na equipe e web no bolso do cliente — mesma
-          base de dados local e a mesma experiência de marca.
+          Do caixa ao celular do cliente: uma experiência única de marca e um
+          fluxo contínuo do pedido à entrega.
         </p>
       </div>
 
@@ -523,7 +536,7 @@ function ProductShowcase() {
               className={`inline-flex items-center gap-1.5 rounded-[14px] ${cx.bgSurface} px-3 py-1 text-xs font-semibold ${cx.textMuted}`}
             >
               <Monitor className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Desktop · Tauri 2 + Rust
+              PDV · computador no caixa
             </span>
             <h3
               className={`mt-4 text-[22px] font-bold tracking-[-0.18px] ${cx.text}`}
@@ -533,8 +546,8 @@ function ProductShowcase() {
             <p
               className={`mt-3 text-sm font-normal leading-relaxed ${cx.textMuted}`}
             >
-              O coração do salão: mesas, comandas, envio à cozinha e impressão —
-              tudo com performance nativa e dados locais.
+              O centro da operação: mesas, comandas, cozinha e impressão num só
+              lugar — rápido, estável e pensado para o rush.
             </p>
             <CheckList items={p1Checks} />
           </div>
@@ -548,7 +561,7 @@ function ProductShowcase() {
               className={`inline-flex items-center gap-1.5 rounded-[14px] ${cx.bgSurface} px-3 py-1 text-xs font-semibold ${cx.textMuted}`}
             >
               <Smartphone className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Mobile · Flutter
+              App · equipe em movimento
             </span>
             <h3
               className={`mt-4 text-[22px] font-bold tracking-[-0.18px] ${cx.text}`}
@@ -595,7 +608,7 @@ function ProductShowcase() {
               <div className={`max-w-[200px] ${shotWrap}`}>
                 <img
                   src={imgCardapioWeb}
-                  alt="Cardápio web PWA com categorias e fotos dos pratos"
+                  alt="Cardápio digital com categorias e fotos dos pratos"
                   className="block w-full object-cover"
                   loading="lazy"
                   width={400}
@@ -619,7 +632,7 @@ function ProductShowcase() {
               className={`inline-flex items-center gap-1.5 rounded-[14px] ${cx.bgSurface} px-3 py-1 text-xs font-semibold ${cx.textMuted}`}
             >
               <Globe className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Web · React PWA
+              Web · cliente no celular
             </span>
             <h3
               className={`mt-4 text-[22px] font-bold tracking-[-0.18px] ${cx.text}`}
@@ -659,54 +672,57 @@ function OfflineFirstCallout() {
         <p
           className={`mx-auto mt-4 max-w-[600px] text-base font-normal leading-relaxed ${cx.textMuted}`}
         >
-          O MesaControl foi projetado para o ambiente real de um restaurante —
-          onde a rede cai, o roteador trava e o movimento não para. Todo o
-          estado fica no SQLite local. A sincronização com a nuvem é aditiva,
-          nunca bloqueante.
+          O MesaControl nasceu para o restaurante de verdade — aquele em que a
+          internet oscila, o movimento não para e cada minuto conta. Tudo roda
+          aí com você; se um dia quiser backup ou integração na nuvem, isso
+          entra sem travar o que já funciona hoje.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {["Spooler dedicado", "printedAt por item", "Draft automático"].map(
-            (label) => (
-              <span
-                key={label}
-                className={`rounded-[14px] ${cx.bgPage} px-5 py-3 text-xs font-semibold ${cx.text} shadow-card ring-1 ring-[#94A3B8]/15`}
-              >
-                {label}
-              </span>
-            ),
-          )}
+          {[
+            "Fila de impressão que não trava o caixa",
+            "Cada item sabe se já foi para a cozinha",
+            "Novo pedido organizado automaticamente após cada envio",
+          ].map((label) => (
+            <span
+              key={label}
+              className={`rounded-[14px] ${cx.bgPage} px-5 py-3 text-xs font-semibold ${cx.text} shadow-card ring-1 ring-[#94A3B8]/15`}
+            >
+              {label}
+            </span>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-const TECH_PILLS: { Icon: LucideIcon; label: string }[] = [
-  { Icon: Brackets, label: "Rust" },
-  { Icon: Zap, label: "Tauri 2" },
-  { Icon: Blocks, label: "React 18" },
-  { Icon: FileCode, label: "TypeScript" },
-  { Icon: Database, label: "SQLite" },
-  { Icon: Smartphone, label: "Flutter" },
-  { Icon: Server, label: "NestJS" },
-  { Icon: Palette, label: "TailwindCSS" },
+const VALUE_PILLARS: { Icon: LucideIcon; label: string }[] = [
+  { Icon: Shield, label: "Seus dados no estabelecimento" },
+  { Icon: Zap, label: "Agilidade no horário de pico" },
+  { Icon: Users, label: "Equipe alinhada: caixa, salão e cozinha" },
+  { Icon: Smartphone, label: "Cliente pede pelo próprio celular" },
+  { Icon: Printer, label: "Cozinha e bar sempre informados" },
+  { Icon: TrendingUp, label: "Evolui com o tamanho do seu negócio" },
 ];
 
-function TechStack() {
+function DiferenciaisSection() {
   return (
-    <section id="stack" className={`${cx.bgPage} px-4 py-20 sm:px-8`}>
+    <section id="diferenciais" className={`${cx.bgPage} px-4 py-20 sm:px-8`}>
       <div className="mx-auto max-w-4xl text-center">
         <h2 className={`text-[28px] font-bold ${cx.text}`}>
-          Construído com tecnologia séria
+          Por que escolher o MesaControl
         </h2>
+        <p className={`mx-auto mt-3 max-w-xl text-base font-normal ${cx.textMuted}`}>
+          Benefícios que seu time sente no dia a dia — não promessas de laboratório.
+        </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {TECH_PILLS.map(({ Icon, label }) => (
+          {VALUE_PILLARS.map(({ Icon, label }) => (
             <span
               key={label}
-              className={`inline-flex items-center gap-2 rounded-[14px] border ${cx.border} ${cx.bgCard} px-[18px] py-2.5 text-sm font-medium ${cx.text} shadow-card ring-1 ring-[#94A3B8]/12`}
+              className={`inline-flex max-w-[280px] items-center gap-2 rounded-[14px] border ${cx.border} ${cx.bgCard} px-[18px] py-2.5 text-left text-sm font-medium leading-snug ${cx.text} shadow-card ring-1 ring-[#94A3B8]/12 sm:max-w-none`}
             >
               <Icon
-                className={`h-4 w-4 ${cx.brand}`}
+                className={`h-4 w-4 shrink-0 ${cx.brand}`}
                 strokeWidth={1.75}
                 aria-hidden
               />
@@ -715,8 +731,8 @@ function TechStack() {
           ))}
         </div>
         <p className={`mt-8 text-[13px] font-normal ${cx.textMuted}`}>
-          Backend desktop em Rust com rusqlite bundled — zero dependência de
-          banco externo.
+          Uma solução pensada para quem vive pico de sexta, almoço corrido e cliente
+          na porta — não para slide de reunião.
         </p>
       </div>
     </section>
@@ -730,7 +746,7 @@ function OpenSourceCTA() {
         <span
           className={`inline-block rounded-[14px] ${cx.bgSurface} px-3 py-1 text-xs font-semibold ${cx.textMuted}`}
         >
-          Open Source
+          Comunidade aberta
         </span>
         <h2
           className={`mt-6 text-4xl font-bold tracking-[-0.44px] ${cx.text} sm:text-[40px]`}
@@ -738,8 +754,8 @@ function OpenSourceCTA() {
           Construa junto.
         </h2>
         <p className={`mt-4 text-base font-normal ${cx.textMuted}`}>
-          Contribua, adapte ou use como base para o seu próprio sistema. Licença
-          aberta, arquitetura limpa.
+          Quer customizar, indicar melhorias ou levar a ideia adiante? O projeto
+          recebe contribuições e evolui junto com quem usa no chão do restaurante.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a
@@ -749,7 +765,7 @@ function OpenSourceCTA() {
             className={`inline-flex items-center justify-center gap-2 rounded-[8px] px-6 py-3.5 text-base font-medium text-[#FFFFFF] transition-colors ${cx.brandBg}`}
           >
             <Star className="h-5 w-5" strokeWidth={2} aria-hidden />
-            Star no GitHub
+            Destaque no GitHub
           </a>
           <a
             href={`${GITHUB_URL}#readme`}
@@ -762,27 +778,11 @@ function OpenSourceCTA() {
           </a>
         </div>
         <p
-          className={`mt-8 flex flex-wrap items-center justify-center gap-2 text-[13px] font-normal ${cx.textMuted}`}
+          className={`mt-8 text-center text-[13px] font-normal ${cx.textMuted}`}
         >
-          <span>Feito com</span>
-          <span className="inline-flex items-center gap-1">
-            <Brackets
-              className={`h-3.5 w-3.5 ${cx.brand}`}
-              strokeWidth={2}
-              aria-hidden
-            />
-            Rust
-          </span>
-          <span>+</span>
-          <span className="inline-flex items-center gap-1">
-            <Blocks
-              className={`h-3.5 w-3.5 ${cx.brand}`}
-              strokeWidth={2}
-              aria-hidden
-            />
-            React
-          </span>
-          <span>por Gustavo Keller</span>
+          Uma solução criada por{" "}
+          <span className={`font-medium ${cx.text}`}>Gustavo Keller</span> — com
+          olhar de quem entende a operação de um restaurante de perto.
         </p>
       </div>
     </section>
@@ -804,7 +804,7 @@ function Footer() {
             <span className="text-lg font-bold">MesaControl</span>
           </div>
           <p className={`mt-3 text-sm font-normal ${cx.textMuted}`}>
-            POS offline-first para restaurantes
+            Mesas, pedidos e cozinha integrados — mesmo quando a internet falha
           </p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 md:justify-center">
@@ -824,8 +824,8 @@ function Footer() {
           >
             Documentação
           </a>
-          <a href="#stack" className={link}>
-            Stack
+          <a href="#diferenciais" className={link}>
+            Diferenciais
           </a>
           <a
             href={`${GITHUB_URL}/blob/main/LICENSE`}
@@ -837,7 +837,7 @@ function Footer() {
           </a>
         </div>
         <p className={`text-[13px] font-normal ${cx.textMuted} md:text-right`}>
-          Built with Tauri · React · Flutter
+          Caixa, app da equipe e cardápio digital — tudo conectado
         </p>
       </div>
       <div
@@ -859,7 +859,7 @@ function LandingPageComponent() {
         <FeaturesGrid />
         <ProductShowcase />
         <OfflineFirstCallout />
-        <TechStack />
+        <DiferenciaisSection />
         <OpenSourceCTA />
       </main>
       <Footer />
