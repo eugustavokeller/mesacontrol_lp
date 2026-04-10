@@ -3,6 +3,7 @@ import {
   Check,
   ClipboardList,
   CloudOff,
+  CreditCard,
   Download,
   ExternalLink,
   Globe,
@@ -149,7 +150,7 @@ function Navbar() {
             className="hidden items-center gap-2 rounded-[8px] bg-[#FFFFFF] px-4 py-2 text-sm font-medium text-[#020617] hover:bg-[#FFFFFF]/90 sm:inline-flex"
           >
             <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden />
-            Ver no GitHub
+            Aproveitar
           </a>
 
           <button
@@ -210,7 +211,7 @@ function Navbar() {
               rel="noreferrer"
               onClick={close}
             >
-              GitHub
+              Aproveitar
             </a>
             <a
               href={GITHUB_URL}
@@ -220,7 +221,7 @@ function Navbar() {
               onClick={close}
             >
               <ExternalLink className="h-4 w-4" aria-hidden />
-              Ver no GitHub
+              Aproveitar
             </a>
           </nav>
         </div>
@@ -270,7 +271,9 @@ function Hero() {
           >
             MesaControl reúne o que importa no salão: mesas, pedidos e impressão
             na cozinha — tudo continua rodando mesmo quando a internet falha.
-            Caixa, equipe e cliente no mesmo fluxo, sem complicação.
+            Quando você está online, integramos cardápio digital com pagamentos
+            e delivery no mesmo ecossistema. Caixa, equipe e cliente no mesmo
+            fluxo, sem complicação.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -374,8 +377,8 @@ function SocialProof() {
       desc: "Informação guardada aí com você, no caixa",
     },
     {
-      title: "Projeto transparente",
-      desc: "Aberto à comunidade — evolui com quem usa",
+      title: "Online completo",
+      desc: "Cardápio digital com pagamento e delivery quando há conexão",
     },
   ];
   return (
@@ -418,7 +421,7 @@ const FEATURES: { Icon: LucideIcon; title: string; desc: string }[] = [
   {
     Icon: Globe,
     title: "Cardápio no celular do cliente",
-    desc: "QR code na mesa ou link para delivery: fotos, categorias e pedido direto, sem fila no balcão.",
+    desc: "QR code na mesa ou link para delivery: fotos, categorias e pedido direto. Com internet, evolui para pagamentos e entrega integrados ao que você já usa no caixa.",
   },
   {
     Icon: RefreshCw,
@@ -495,10 +498,10 @@ function ProductShowcase() {
     "Transferência e fechamento de mesa",
   ] as const;
   const p3Checks = [
-    "QR code na mesa ou link de delivery",
-    "Navegação por categorias com imagens dos produtos",
-    "Confirmação com resumo, taxa e tempo estimado",
-    "Notificações via WhatsApp",
+    "QR code na mesa ou link para pedir e acompanhar delivery",
+    "Navegação por categorias com fotos que vendem",
+    "Pagamento online integrado ao canal digital — menos atrito na conversão",
+    "Confirmação com resumo, valores e previsão; avisos pelo WhatsApp",
   ] as const;
 
   const shotWrap = `overflow-hidden rounded-[20px] shadow-card ring-1 ring-[#94A3B8]/15`;
@@ -512,8 +515,9 @@ function ProductShowcase() {
         <p
           className={`mx-auto mt-3 max-w-[560px] text-base font-normal ${cx.textMuted}`}
         >
-          Do caixa ao celular do cliente: uma experiência única de marca e um
-          fluxo contínuo do pedido à entrega.
+          Do caixa ao celular do cliente: mesma marca, mesmo fluxo — e, quando
+          há conexão, cardápio digital com pagamentos e delivery acoplados à
+          operação.
         </p>
       </div>
 
@@ -642,8 +646,9 @@ function ProductShowcase() {
             <p
               className={`mt-3 text-sm font-normal leading-relaxed ${cx.textMuted}`}
             >
-              Cliente escaneia, monta o pedido e acompanha — sem fila no balcão
-              e com comunicação clara.
+              Com conexão, o mesmo cardápio digital passa a conversar com
+              pagamentos e delivery: o cliente fecha o pedido no celular, você
+              mantém o controle no salão e na cozinha — sem soluções soltas.
             </p>
             <CheckList items={p3Checks} />
           </div>
@@ -674,8 +679,10 @@ function OfflineFirstCallout() {
         >
           O MesaControl nasceu para o restaurante de verdade — aquele em que a
           internet oscila, o movimento não para e cada minuto conta. Tudo roda
-          aí com você; se um dia quiser backup ou integração na nuvem, isso
-          entra sem travar o que já funciona hoje.
+          aí com você; quando a rede está estável, você liga o canal digital
+          completo: cardápio online, pagamentos e delivery integrados ao que já
+          acontece no caixa. Backup ou outras integrações na nuvem entram sem
+          travar o que já funciona hoje.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {[
@@ -701,6 +708,10 @@ const VALUE_PILLARS: { Icon: LucideIcon; label: string }[] = [
   { Icon: Zap, label: "Agilidade no horário de pico" },
   { Icon: Users, label: "Equipe alinhada: caixa, salão e cozinha" },
   { Icon: Smartphone, label: "Cliente pede pelo próprio celular" },
+  {
+    Icon: CreditCard,
+    label: "Online: cardápio digital, pagamentos e delivery integrados",
+  },
   { Icon: Printer, label: "Cozinha e bar sempre informados" },
   { Icon: TrendingUp, label: "Evolui com o tamanho do seu negócio" },
 ];
@@ -712,8 +723,11 @@ function DiferenciaisSection() {
         <h2 className={`text-[28px] font-bold ${cx.text}`}>
           Por que escolher o MesaControl
         </h2>
-        <p className={`mx-auto mt-3 max-w-xl text-base font-normal ${cx.textMuted}`}>
-          Benefícios que seu time sente no dia a dia — não promessas de laboratório.
+        <p
+          className={`mx-auto mt-3 max-w-xl text-base font-normal ${cx.textMuted}`}
+        >
+          Benefícios que seu time sente no dia a dia — não promessas de
+          laboratório.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           {VALUE_PILLARS.map(({ Icon, label }) => (
@@ -731,8 +745,8 @@ function DiferenciaisSection() {
           ))}
         </div>
         <p className={`mt-8 text-[13px] font-normal ${cx.textMuted}`}>
-          Uma solução pensada para quem vive pico de sexta, almoço corrido e cliente
-          na porta — não para slide de reunião.
+          Uma solução pensada para quem vive pico de sexta, almoço corrido e
+          cliente na porta — não para slide de reunião.
         </p>
       </div>
     </section>
@@ -755,7 +769,8 @@ function OpenSourceCTA() {
         </h2>
         <p className={`mt-4 text-base font-normal ${cx.textMuted}`}>
           Quer customizar, indicar melhorias ou levar a ideia adiante? O projeto
-          recebe contribuições e evolui junto com quem usa no chão do restaurante.
+          recebe contribuições e evolui junto com quem usa no chão do
+          restaurante.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a
@@ -837,7 +852,7 @@ function Footer() {
           </a>
         </div>
         <p className={`text-[13px] font-normal ${cx.textMuted} md:text-right`}>
-          Caixa, app da equipe e cardápio digital — tudo conectado
+          Salão firme offline; online com cardápio, pagamento e delivery
         </p>
       </div>
       <div
